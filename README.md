@@ -1,45 +1,28 @@
 # Other Brain
 
-Sitio web desarrollado con Astro, TailwindCSS y componentes personalizables, creado para destacar la innovación y excelencia en soluciones tecnológicas.
+Sitio estático en español para [Other Brain](https://otherbrain.tech/), desarrollado con Astro y Tailwind CSS.
 
-![Other Brain]([https://drive.google.com/file/d/1cTmwm3DqfgYDFMqkgxt_TXstJXHwwRhp/view?usp=drive_link))
+## Desarrollo
 
-[![Ver Demo en Vivo]([https://drive.google.com/file/d/1LzebhYzVyG0TMOxtD4nZU0ohg61EIGRf/view?usp=drive_link)
+Con Node.js 22 o 24 y npm instalados, ejecuta los siguientes comandos.
 
----
-
-## Introducción
-
-### Sobre Other Brain
-
-Other Brain es una plataforma diseñada para ofrecer soluciones técnicas innovadoras y de alta calidad. Utilizando tecnologías modernas como Astro y TailwindCSS, el sitio combina rendimiento, diseño atractivo y una experiencia de usuario optimizada.
-
-### Características
-
-- **Interfaz moderna:** Construido con TailwindCSS para un diseño limpio y responsivo.
-- **Optimización para SEO:** Mejora la visibilidad en motores de búsqueda.
-- **Soporte para modo claro y oscuro:** Personalización visual según las preferencias del usuario.
-- **Altamente personalizable:** Componentes diseñados para ser reutilizables y adaptables.
-- **Integración de blog dinámico:** Soporte para Markdown y etiquetas.
-- **Animaciones de carga y transición:** Mejora de la experiencia del usuario con efectos suaves.
-- **Código limpio y modular:** Estructura organizada para facilitar el mantenimiento y escalabilidad.
-- **Formulario de contacto funcional:** Preparado para recibir consultas de usuarios.
-
----
-
-## Comenzando 🚀
-
-### Requisitos previos
-
-1. **Node.js**: Instala la versión 20.3.0 o superior desde [aquí](https://nodejs.org/en/download/).
-
-### Instalación
-
-Sigue estos pasos para instalar y ejecutar el proyecto localmente:
-
-```bash
-# Instalar dependencias
-npm install
-
-# Iniciar servidor local
+```sh
+npm ci
 npm run dev
+```
+
+Para comprobar los tipos, generar el sitio en `dist/` y revisar la versión de producción, usa estos comandos.
+
+```sh
+npm run build
+npm run preview
+```
+
+## Contenido y configuración
+
+- La portada se compone en `src/pages/index.astro`. Comparte secciones con `/features/`, `/faq/` y `/contact/`.
+- Los datos de contacto y los metadatos se configuran en `src/config/config.ts`. La navegación y las redes están en `src/config/navigationBar.ts` y `src/config/socialLinks.ts`.
+- El formulario abre WhatsApp con un borrador. La persona revisa y envía el mensaje en WhatsApp. El sitio no almacena consultas.
+- El símbolo original está en `public/otherbrain.png`. La versión transparente blanca usada en la marca y el favicon está en `public/otherbrain-mark.png`. La ilustración de portada usa `public/neural.webp` y `public/neural-sm.webp`. La vista previa para redes sociales usa `public/other-brain.jpg`.
+- Los estilos compartidos están en `src/styles/global.css`. Cada componente contiene sus propios ajustes de diseño.
+- Las páginas de ejemplo de la plantilla se conservan con prefijo `_` en `src/pages/`. Astro las excluye del sitio publicado. Revisa el contenido de ejemplo antes de habilitarlas.

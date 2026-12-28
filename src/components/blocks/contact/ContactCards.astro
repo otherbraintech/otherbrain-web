@@ -1,44 +1,65 @@
 ---
-// Eliminamos las cards y agregamos info personal
-import Section from '../../ui/Section.astro'
-import Row from '../../ui/Row.astro'
-import Col from '../../ui/Col.astro'
-import Button from '../../ui/Button.astro'
-
-type Props = {
-	classes?: string
-}
-const { classes } = Astro.props
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import Mail from '@lucide/astro/icons/mail'
+import MessageCircle from '@lucide/astro/icons/message-circle'
+import { contact } from '../../../config/config'
+type Props = { standalone?: boolean }
+const Heading = Astro.props.standalone ? 'h1' : 'h2'
 ---
-
-<Section id="contact" classes={classes}>
-	<Row>
-		<Col span="12" align="center" classes="mb-12 max-w-4xl mx-auto">
-			<h2 class="text-balance">¿Listo para <strong>empezar</strong>?</h2>
-			<p class="pb-0 text-lg">
-				Experimente el futuro de las operaciones empresariales con la automatización de la IA: mayor velocidad, precisión y adaptabilidad, que impulsan el aumento de la productividad general. Agende una reunión para descubrir cómo nuestros servicios pueden optimizar sus procesos.
-			</p>
-			<br>
-			<Button size="lg" link="https://calendly.com/admin-intelexialabs/reunion-intelexia-labs">Agendar una reunión</Button>
-			<br><br>
-			<div class="mt-6 text-sm">
-				<p>
-				  Teléfono:
-				  <a
-					href="https://wa.me/59175528111"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center gap-2 text-green-600 hover:underline"
-				  >
-					
-					+591 75528111
-				  </a>
-				</p>
-				<p>
-					jmantelo@otherbrain.tech
-				</p>
-			  </div>
-			  
-		</Col>
-	</Row>
-</Section>
+<section id="contact" aria-labelledby="contact-title">
+	<div class="wrap block-pad">
+		<div>
+			<p class="eyebrow">Contacto</p>
+			<Heading id="contact-title" class="display">¿Qué te gustaría<br/><em>automatizar?</em></Heading>
+			<a class="action" href={contact.calendar} target="_blank" rel="noopener">
+				Agendar una reunión <ArrowUpRight size={20}/>
+			</a>
+			<div class="direct">
+				<a href={'mailto:' + contact.email}><Mail size={19}/>{contact.email}</a>
+				<a href={contact.whatsapp} target="_blank" rel="noopener"><MessageCircle size={19}/>{contact.phone}</a>
+			</div>
+		</div>
+		<form action={contact.whatsapp} method="get" target="_blank">
+			<label for="message">Cuéntanos sobre tu proyecto</label>
+			<textarea
+				name="text"
+				id="message"
+				rows="4"
+				maxlength="1200"
+				placeholder="Por ejemplo, queremos responder las consultas de nuestros clientes por WhatsApp y registrar los pedidos en el sistema."
+				required
+				aria-describedby="notice"
+			></textarea>
+			<p id="notice">Podrás revisar el mensaje en WhatsApp antes de enviarlo.</p>
+			<button class="action">Continuar en WhatsApp <ArrowUpRight size={19}/></button>
+		</form>
+	</div>
+</section>
+<style>
+	section { background: var(--wash); border-block: 1px solid var(--line); }
+	.wrap { display: grid; grid-template-columns: 1fr 43%; align-items: center; gap: 4rem; }
+	.display { margin-bottom: 2.25rem; }
+	.direct { display: flex; gap: 1rem 1.65rem; flex-wrap: wrap; margin-top: 2rem; }
+	.direct a { display: inline-flex; align-items: center; gap: .5rem; font-size: 1rem; font-weight: 510; }
+	.direct a:hover { color: var(--accent); }
+	form { padding-block: .4rem; }
+	label { font-size: 1.5rem; font-weight: 540; letter-spacing: -.04em; }
+	textarea {
+		display: block;
+		width: 100%;
+		padding: 1.25rem;
+		margin: 1rem 0 .65rem;
+		border-radius: 1rem;
+		background: var(--page);
+		color: var(--ink);
+		border: 1px solid var(--control);
+		resize: vertical;
+		min-height: 9rem;
+	}
+	textarea::placeholder { color: #7a9aa0; }
+	#notice { font-size: .87rem; color: var(--muted); margin-bottom: 1.35rem; }
+	@media(max-width: 800px) {
+		.wrap { grid-template-columns: 1fr; gap: 3.5rem; }
+		.direct { flex-direction: column; align-items: flex-start; }
+	}
+</style>

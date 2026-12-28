@@ -1,6 +1,6 @@
 ---
 // Imports
-import { ClientRouter } from 'astro:transitions'
+
 import GoogleAnalytics from '../../scripts/googleAnalytics.astro'
 import GoogleTagManagerHead from '../../scripts/googleTagManagerHead.astro'
 import GoogleSearchConsole from '../../scripts/googleSearchConsole.astro'
@@ -43,17 +43,13 @@ const {
 		noindex={noindex}
 	/>
 	
-	<!-- FAVICONS - AGREGA ESTAS LÍNEAS -->
-	<link rel="icon" type="image/x-icon" href="/favicon.ico" />
-	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-	
-	<!-- Mantén tu SVG también por si acaso -->
-	<link rel="icon" href={configData.logo.src} type="image/svg+xml" />
+	<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+	<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+	<link rel="icon" href="/favicon.png" type="image/png" sizes="any" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	
 	<link rel="sitemap" href="/sitemap-index.xml" />
 	<meta name="generator" content={Astro.generator} />
-	<meta name="theme-color" content="#134e4a" />
-	<ClientRouter fallback="swap" />
+	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#020a0d" />
 </head>

@@ -1,49 +1,29 @@
 ---
-// Imports
-// Components
 import NavigationBar from '../components/ui/NavigationBar.astro'
-import Main from '../components/ui/Main.astro'
 import Footer from '../components/ui/Footer.astro'
-import Modal from '../components/blocks/modal/SignUp.astro'
 import Header from '../components/blocks/head/Header.astro'
-// Scripts
-import Scriprs from '../components/scripts/LocalScripts.astro'
 import GoogleTagManagerBody from '../components/scripts/googleTagManagerBody.astro'
-// Styles
+import '@fontsource-variable/dm-sans'
+import '@fontsource/instrument-serif/latin-400-italic.css'
 import '../styles/global.css'
-// Fonts
-import '@fontsource-variable/inter'
-import '@fontsource-variable/outfit'
-// Data
-import { configData } from '../config/config'
 
-// Props
 type Props = {
 	title?: string
 	description?: string
 	ogImage?: string
 	noindex?: boolean
 }
-// Page Metadata
-const { title, description, ogImage, noindex } = Astro.props
 ---
-
 <!doctype html>
-<html lang="en" class="scroll-animation dark" >
-	<Header title={title} description={description} ogImage={ogImage} noindex={noindex} />
-	<body
-		class:list={[
-			{ ['mode-' + `${configData.mode}`]: configData.mode },
-			{ ['scroll-animation']: configData.scrollAnimations }
-		]}
-	>
+<html lang="es">
+	<Header {...Astro.props} />
+	<body>
 		<GoogleTagManagerBody />
+		<a href="#contenido" class="skip">Saltar al contenido</a>
 		<NavigationBar />
-		<Main>
+		<main id="contenido">
 			<slot />
-		</Main>
+		</main>
 		<Footer />
-		<Modal />
-		<Scriprs />
 	</body>
 </html>

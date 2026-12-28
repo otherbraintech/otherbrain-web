@@ -1,55 +1,113 @@
 ---
-// src/components/sections/HeroWithBg.astro
-import Section from '../../ui/Section.astro';
-import Button from '../../ui/Button.astro';
-import { Image } from 'astro:assets';
-
-// Content
-import heroImage from '../../../assets/hero-01.webp';
+import Pause from '@lucide/astro/icons/pause'
+import Play from '@lucide/astro/icons/play'
+import ArrowDown from '@lucide/astro/icons/arrow-down'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import { contact } from '../../../config/config'
 ---
-
-<Section 
-  id="hero"
-  mode="dark"
-  padding="both"
-  classes={`relative min-h-[80vh] flex items-center justify-center text-center overflow-hidden`}
-  bg={{
-    src: heroImage.src,
-    width: 1920,
-    height: 1080,
-    format: 'webp'
-  }} 
-  bgPosition="center"
-  bgHeight="100%"
-  overlayOpacity={50}
->
-  <!-- Contenido principal -->
-  <div class="container relative z-10 px-6 mx-auto text-white">
-    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-      Agencia de <strong>automatización</strong> de IA
-    </h1>
-
-    <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-8 text-teal-100">
-      Impulsa la eficiencia de tu empresa con soluciones innovadoras basadas en inteligencia artificial.
-    </p>
-
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <Button 
-        link="https://calendly.com/admin-intelexialabs/reunion-intelexia-labs" 
-        classes="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg"
-      >
-        Agenda una reunión
-      </Button>
-      
-      <Button 
-        style="neutral" 
-        link="#aboutus"
-        classes="bg-transparent border-2 border-teal-300 text-teal-300 hover:bg-teal-300/10 px-8 py-3 text-lg"
-      >
-        ¿Quienes somos?
-      </Button>
-    </div>
-  </div>
-</Section>
-
-
+<section id="intro" aria-labelledby="title">
+	<div class="wrap hero">
+		<div class="pitch">
+			<p class="eyebrow">Agencia de automatización con IA</p>
+			<h1 class="display" id="title">Inteligencia<br />artificial para<br /><em>tu empresa.</em></h1>
+			<p class="lead">Creamos agentes de IA y automatizamos procesos para reducir errores y liberar a tu equipo de tareas repetitivas.</p>
+			<div class="actions">
+				<a class="action" href={contact.calendar} target="_blank" rel="noopener">
+					Agendar reunión <ArrowUpRight size={20} />
+				</a>
+				<a class="action secondary" href="#features">Ver servicios <ArrowDown size={18} /></a>
+			</div>
+		</div>
+		<div class="neural" aria-hidden="true">
+			<picture>
+				<source media="(max-width: 760px)" srcset="/neural-sm.webp 810w, /neural.webp 1536w" sizes="(max-width: 550px) 98vw, 540px" />
+				<img src="/neural.webp" width="1536" height="1024" alt="" fetchpriority="high" />
+			</picture>
+			<canvas></canvas>
+		</div>
+		<button class="motion" hidden data-paused="false" aria-label="Pausar animación">
+			<Pause size={16} /><Play size={16} />
+		</button>
+	</div>
+</section>
+<script>
+	import { animateBrain } from './particles'
+	animateBrain(
+		document.querySelector<HTMLCanvasElement>('.neural canvas')!,
+		document.querySelector<HTMLButtonElement>('#intro .motion')!
+	)
+</script>
+<style>
+	#intro { overflow: clip; border-bottom: 1px solid var(--line); }
+	.hero {
+		display: flex;
+		position: relative;
+		align-items: center;
+		padding-block: clamp(3.9rem, 5vw, 6.3rem) clamp(4.1rem, 5.5vw, 6.8rem);
+	}
+	.pitch { width: 50%; position: relative; z-index: 1; }
+	h1 {
+		font-size: clamp(3.5rem, 6.85vw, 6.65rem);
+		line-height: .975;
+		margin-left: -.045em;
+		font-weight: 530;
+		letter-spacing: -.063em;
+	}
+	h1 em { font-size: 1.16em; line-height: .9; }
+	.lead { max-width: 25em; margin-block: 1.9rem 2rem; }
+	.neural {
+		position: absolute;
+		width: 62%;
+		left: 44.7%;
+		top: 50%;
+		transform: translateY(-50%);
+		mix-blend-mode: screen;
+	}
+	.neural::before {
+		content: '';
+		position: absolute;
+		inset: -16% -5% -16% -10%;
+		background: radial-gradient(#29c5d730 .8px, transparent 1px) center / 17px 17px;
+		mask-image: radial-gradient(ellipse at 52% 50%, black 10%, transparent 71%);
+	}
+	img { width: 100%; mask-image: linear-gradient(to bottom, transparent, #000 4% 96%, transparent), linear-gradient(to right, transparent, #000 6% 96%, transparent); mask-composite: intersect; }
+	canvas { position: absolute; inset: -12.5%; width: 125%; height: 125%; }
+	.motion {
+		position: absolute;
+		right: 0;
+		bottom: 1.5rem;
+		width: 42px;
+		height: 42px;
+		border: 1px solid var(--line);
+		background: var(--page);
+		border-radius: 50%;
+		color: var(--muted);
+	}
+	.motion:not([hidden]) { display: grid; place-items: center; }
+	.motion:hover { color: var(--accent); border-color: currentColor; }
+	.motion[data-paused="false"] :global(svg:last-child),
+	.motion[data-paused="true"] :global(svg:first-child) { display: none; }
+	@media (max-width: 760px) {
+		.motion { bottom: .8rem; width: 36px; height: 36px; }
+	}
+	@media (min-width: 761px) and (max-width: 1050px) {
+		.actions { gap: .5rem; }
+		.action { font-size: .87rem; gap: .55rem; min-height: 48px; padding-inline: .96rem; }
+		.lead { font-size: 1.03rem; }
+		.pitch { width: 52%; }
+		.neural { left: 46%; }
+	}
+	@media (max-width: 760px) {
+		.hero { flex-direction: column; padding-block: 3.4rem 1.8rem; }
+		.pitch { width: 100%; text-align: center; }
+		h1 { font-size: clamp(3rem, 13.4vw, 5rem); line-height: 1; }
+		.eyebrow, .actions { justify-content: center; }
+		.lead { max-width: 26em; margin: 1.35rem auto 1.6rem; font-size: 1.03rem; }
+		.neural { position: relative; inset: auto; transform: none; width: min(109%, 540px); margin: 2.2rem 0 0; }
+	}
+	@media (max-width: 370px) {
+		.action { font-size: .8rem; padding-inline: .7rem; gap: .4rem; }
+		.actions { gap: .4rem; }
+		.eyebrow { font-size: .61rem; }
+	}
+</style>

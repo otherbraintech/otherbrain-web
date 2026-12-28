@@ -1,97 +1,87 @@
 ---
-// Feature Cards grid Section
-// ------------
-// Description: A grid of cards with feature information in a 4 column layout.
+import Workflow from '@lucide/astro/icons/workflow'
+import Messages from '@lucide/astro/icons/messages-square'
+import Brain from '@lucide/astro/icons/brain-circuit'
+import Chart from '@lucide/astro/icons/chart-no-axes-combined'
+import Truck from '@lucide/astro/icons/truck'
+import Megaphone from '@lucide/astro/icons/megaphone'
+import Plus from '@lucide/astro/icons/plus'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
 
-// Components
-// - Layout
-import Section from '../../ui/Section.astro'
-import Row from '../../ui/Row.astro'
-import Col from '../../ui/Col.astro'
-// - UI
-import Card from '../../ui/cards/FeatureCard.astro'
-
-// Content
-// - Cards
-import feature01 from '../../../assets/cards/feature01.svg'
-import feature02 from '../../../assets/cards/feature02.svg'
-import feature03 from '../../../assets/cards/feature03.svg'
-import feature04 from '../../../assets/cards/feature04.svg'
-import feature05 from '../../../assets/cards/feature05.svg'
-import feature06 from '../../../assets/cards/feature06.svg'
+type Props = { standalone?: boolean }
+const Heading = Astro.props.standalone ? 'h1' : 'h2'
+const services = [
+	{
+		Icon: Workflow,
+		title: 'Automatización de procesos',
+		text: 'Conectamos las herramientas que ya usas para que los datos pasen de un sistema a otro sin tener que copiarlos a mano.',
+		example: 'Al recibir una factura por correo, el sistema extrae los importes, detecta duplicados y la deja lista para tu aprobación.'
+	},
+	{
+		Icon: Messages,
+		title: 'Agentes de IA y chatbots',
+		text: 'Diseñamos asistentes que responden con información de tu negocio y derivan las consultas complejas a tu equipo.',
+		example: 'Un cliente pregunta por WhatsApp dónde está su pedido. El agente consulta el estado del envío y le comparte el enlace de seguimiento.'
+	},
+	{
+		Icon: Brain,
+		title: 'Modelos de IA a medida',
+		text: 'Adaptamos modelos a tus datos y a los criterios que usa tu equipo para clasificar documentos o anticipar resultados.',
+		example: 'Un modelo lee las solicitudes de soporte, identifica el motivo y sugiere una prioridad para que el equipo revise primero las más urgentes.'
+	},
+	{
+		Icon: Chart,
+		title: 'Análisis de datos',
+		text: 'Unificamos fuentes de datos y preparamos informes que te ayudan a detectar cambios y tomar decisiones.',
+		example: 'Cada lunes recibes un resumen de ventas por sucursal con las variaciones de la semana y los productos que más influyeron en el resultado.'
+	},
+	{
+		Icon: Truck,
+		title: 'Logística e inventario',
+		text: 'Usamos datos de demanda y disponibilidad para ayudarte a planificar compras, repartir existencias y organizar entregas.',
+		example: 'Cuando la demanda prevista supera el inventario disponible, el sistema avisa a compras y propone cuánto reponer por almacén.'
+	},
+	{
+		Icon: Megaphone,
+		title: 'Marketing y ventas',
+		text: 'Organizamos tus contactos según sus intereses y automatizamos el seguimiento de cada oportunidad comercial.',
+		example: 'Una solicitud de presupuesto se registra en tu CRM, se asigna al vendedor de la zona y genera un recordatorio si queda sin respuesta.'
+	}
+]
 ---
-
-<Section id="features">
-	<Row>
-		<Col span="12" align="center" classes="mb-12 max-w-4xl mx-auto">
-			<h2 class="text-pretty pb-4">Soluciones <strong>Inteligentes</strong> para Empresas</h2>
-			<h3>Nuestros servicios</h3>
-			<p class="pb-0 text-lg">
-				En Other Brain, combinamos innovación y tecnología para ofrecer soluciones disruptivas que transforman la manera en que las empresas operan y generan valor.
-			</p>
-		</Col>
-	</Row>
-	<Row>
-		<Col span="4" classes="flex flex-col gap-6">
-			<Card
-				title="Desarrollo de Modelos de IA Personalizados"
-				subtitle="Creamos algoritmos y modelos de IA adaptados a las necesidades específicas de tu negocio."
-				image={feature01}
-				
-			/>
-			<Card
-				title="Chatbots y Asistentes Virtuales"
-				subtitle="Diseñamos chatbots avanzados que mejoran la atención al cliente y optimizan la interacción."
-				image={feature04}
-			/>
-		</Col>
-		<Col span="4" classes="flex flex-col gap-6">
-			<Card
-				title="Automatización de Procesos Empresariales"
-				subtitle="Automatizamos tareas repetitivas y optimizamos procesos empresariales con IA y RPA."
-				image={feature02}
-			/>
-			<Card
-				title="Optimización de Procesos y Logística"
-				subtitle="Utilizamos IA para gestionar inventarios, optimizar cadenas de suministro y planificar rutas eficientemente."
-				image={feature05}
-			/>
-		</Col>
-		<Col span="4" classes="flex flex-col gap-6">
-			<Card
-				title="Análisis de Datos y Big Data"
-				subtitle="Implementamos soluciones para analizar grandes volúmenes de datos, identificar patrones y tomar decisiones basadas en datos."
-				image={feature03}
-			/>
-			<Card
-				title="Optimización del Marketing Digital"
-				subtitle="Mejora tus campañas de marketing con segmentación avanzada y análisis predictivo."
-				image={feature06}
-			/>
-		</Col>
-	</Row>
-</Section>
+<section id="features" class="wrap block-pad split" aria-labelledby="services-title">
+	<div>
+		<p class="eyebrow">Servicios</p>
+		<Heading id="services-title" class="display">Soluciones de IA<br/><em>a medida.</em></Heading>
+		<p class="lead">Elige un servicio para ver cómo lo aplicaríamos en tu empresa.</p>
+		<a class="more" href="#contact">Cuéntanos tu caso <ArrowUpRight size={19}/></a>
+	</div>
+	<div class="list">
+		{services.map(({ title, Icon, text, example }, index) => (
+			<details name="service" open={index === 0}>
+				<summary>
+					<Icon size={26} stroke-width={1.65} />
+					{title}
+					<Plus class="plus-sign" size={22} />
+				</summary>
+				<div class="answer">
+					<p>{text}</p>
+					<p class="example">{example}</p>
+				</div>
+			</details>
+		))}
+	</div>
+</section>
 <style>
-	.card-filter img {
-  filter: grayscale(100%) brightness(80%);
-  opacity: 0.9;
-  transition: filter 0.3s ease, opacity 0.3s ease;
-}
-
-.card-filter:hover img {
-  filter: none;
-  opacity: 1;
-}
-
-.card-filter {
-  border: 1px solid var(--primary-border-color);
-  background-color: var(--primary-bg-color);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.card-filter:hover {
-  background-color: var(--hover-bg-color);
-  border-color: var(--hover-border-color);
-}
-
+	#features { padding-top: clamp(3.5rem, 5.5vw, 6rem); }
+	.lead { max-width: 20em; margin-block: 1.6rem 1.25rem; }
+	.more { display: inline-flex; gap: .6rem; align-items: center; font-weight: 600; color: var(--accent); padding-block: .5rem; }
+	.more:hover { text-decoration: underline; text-underline-offset: .3em; }
+	summary :global(svg:first-child) { color: var(--accent); margin-right: .35rem; }
+	.answer { margin-left: calc(26px + 1.35rem); }
+	.example { margin-top: 1.2rem; padding-left: 1rem; border-left: 2px solid var(--accent); color: var(--ink); }
+	@media(max-width: 600px) {
+		.answer { margin-left: 0; }
+		summary :global(svg:first-child) { margin-right: 0; width: 22px; }
+	}
 </style>

@@ -1,0 +1,27 @@
+---
+import Plus from '@lucide/astro/icons/plus'
+
+type Props = { standalone?: boolean }
+const Heading = Astro.props.standalone ? 'h1' : 'h2'
+const questions = [
+	['¿Cómo sé qué proceso automatizar primero?', 'Empieza por una tarea frecuente que tenga pasos claros. En la primera reunión revisamos cuánto tiempo ocupa, dónde se producen errores y qué tendría que cambiar para que valga la pena automatizarla.'],
+	['¿Tengo que cambiar las herramientas que uso?', 'En muchos casos podemos trabajar con tu correo, tus hojas de cálculo o tu CRM. Primero comprobamos qué integraciones y permisos ofrece cada herramienta. Si hay límites, te explicamos las opciones antes de empezar.'],
+	['¿Cuánto cuesta implementar una solución?', 'El presupuesto depende del volumen de tareas, de las integraciones y de si hace falta adaptar un modelo. Para estimarlo, cuéntanos qué proceso quieres mejorar y cuántas veces lo realiza tu equipo.'],
+	['¿Cuánto tarda un proyecto?', 'Depende del alcance y de la disponibilidad de los datos. Una vez que conocemos el proceso, definimos contigo qué incluir en la primera versión y cuándo podrá probarla tu equipo.'],
+	['¿Puede una persona revisar las decisiones de la IA?', 'Sí. Podemos definir qué acciones requieren aprobación y en qué casos el agente debe pedir ayuda. Por ejemplo, puede preparar una respuesta o una cotización y esperar a que alguien la revise antes de enviarla.']
+]
+---
+<section id="faq" class="wrap block-pad split" aria-labelledby="faq-title">
+	<div>
+		<p class="eyebrow">Dudas comunes</p>
+		<Heading class="display" id="faq-title">Preguntas<br/><em>frecuentes.</em></Heading>
+	</div>
+	<div class="list">
+		{questions.map(([question, answer]) => (
+			<details name="questions">
+				<summary>{question}<Plus class="plus-sign" size={22}/></summary>
+				<p class="answer">{answer}</p>
+			</details>
+		))}
+	</div>
+</section>
