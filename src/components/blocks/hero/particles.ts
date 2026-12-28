@@ -130,6 +130,7 @@ export function animateBrain(canvas: HTMLCanvasElement, toggle: HTMLButtonElemen
 		paused = !paused
 		toggle.dataset.paused = String(paused)
 		toggle.setAttribute('aria-label', paused ? 'Reanudar animación' : 'Pausar animación')
+		toggle.setAttribute('aria-pressed', String(paused))
 		update()
 	})
 	canvas.addEventListener('pointermove', event => {
