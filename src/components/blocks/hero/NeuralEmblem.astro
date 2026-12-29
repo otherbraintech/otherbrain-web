@@ -1,0 +1,145 @@
+---
+import Pause from '@lucide/astro/icons/pause'
+import Play from '@lucide/astro/icons/play'
+---
+<div class="emblem">
+	<div class="scene" aria-hidden="true">
+		<svg class="dial" viewBox="0 0 1400 1400" fill="none" stroke="currentColor">
+			<circle cx="700" cy="700" r="644" opacity=".26" />
+			<circle cx="700" cy="700" r="596" opacity=".15" />
+			<circle cx="700" cy="700" r="630" stroke-width="10" stroke-dasharray="1 19.2" opacity=".3" />
+			<g class="rotation">
+				<circle cx="700" cy="700" r="644" pathLength="360" stroke-dasharray="28 9 6 137" stroke-width="2.5" opacity=".6" />
+				<circle cx="700" cy="700" r="655" pathLength="360" stroke-dasharray="1 178 1 180" stroke-width="6" />
+			</g>
+		</svg>
+		<div class="projector">
+			<svg viewBox="0 0 1400 1400" fill="none" stroke="currentColor">
+				<circle cx="700" cy="700" r="684" opacity=".45" stroke-width="3"/>
+				<circle cx="700" cy="700" r="565" opacity=".6" stroke-width="5"/>
+				<circle cx="700" cy="700" r="445" opacity=".32" stroke-width="3"/>
+				<g class="rotation">
+					<circle cx="700" cy="700" r="594" pathLength="360" stroke-dasharray="66 6 3 6 3 36" stroke-width="9"/>
+					<circle cx="700" cy="700" r="660" pathLength="360" stroke-dasharray="1 2" stroke-width="14" opacity=".6"/>
+				</g>
+				<circle class="rotation" cx="700" cy="700" r="500" pathLength="360" stroke-dasharray="60 30" stroke-width="5" />
+			</svg>
+		</div>
+		<div class="sculpture">
+			<picture>
+				<source media="(max-width: 760px)" srcset="/neural-sm.webp 810w, /neural.webp 1536w" sizes="(max-width: 550px) 98vw, 540px" />
+				<img src="/neural.webp" width="1536" height="1024" alt="" fetchpriority="high" />
+			</picture>
+			<svg class="code" viewBox="0 0 1536 1024">
+				<g transform="translate(779 95) rotate(31)">
+					<text>0101010</text>
+					<text y="60">01010</text>
+				</g>
+				<g transform="translate(795 931) rotate(-42)">
+					<text>011101</text>
+					<text y="60">010101</text>
+				</g>
+			</svg>
+			<canvas></canvas>
+		</div>
+	</div>
+	<button type="button" class="motion" hidden aria-label="Pausar animación" title="Pausar animación">
+		<Pause size={16} /><Play size={16} />
+	</button>
+</div>
+<script>
+	import { illuminate } from './illumination'
+	const emblem = document.querySelector<HTMLElement>('.emblem')
+	if (emblem) illuminate(emblem)
+</script>
+<style>
+	.emblem {
+		position: absolute;
+		width: 58%;
+		left: 45.8%;
+		top: 50%;
+		transform: translateY(-50%);
+		mix-blend-mode: screen;
+	}
+	.scene {
+		position: relative;
+		padding: 10% 0 15%;
+		color: var(--accent);
+		pointer-events: none;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.scene { animation: power-on 1s ease-out; }
+	}
+	@keyframes power-on { from { opacity: .25; } }
+	.scene::before {
+		content: '';
+		position: absolute;
+		inset: -15% -20%;
+		background: radial-gradient(ellipse, #05657325, #03343c22 43%, transparent 68%);
+	}
+	.dial {
+		position: absolute;
+		width: 92%;
+		left: 4%;
+		top: 47%;
+		transform: translateY(-50%);
+		mask-image: linear-gradient(to bottom, transparent, black 14% 58%, transparent 92%);
+	}
+	.rotation { transform-origin: center; animation: orbit 42s linear infinite; }
+	.projector {
+		position: absolute;
+		inset: 78% 10% auto;
+		height: 19%;
+		background: radial-gradient(ellipse, #53f4ff78, #0cc7e52e 30%, transparent 68%);
+	}
+	.projector::after {
+		content: '';
+		position: absolute;
+		inset: -140% 5% 49%;
+		background: conic-gradient(from -55deg at 50% 100%, transparent, #0fc8db1a 30deg, #27ebff3b 55deg, #0fc8db1a 80deg, transparent 110deg 360deg);
+		mask-image: radial-gradient(ellipse at 50% 98%, black, transparent 69%);
+	}
+	.projector svg { width: 100%; position: absolute; top: 50%; transform: translateY(-50%) scaleY(.14); }
+	.projector .rotation { animation-duration: 21s; }
+	.projector circle.rotation { animation-direction: reverse; animation-duration: 12s; }
+	.sculpture {
+		position: relative;
+		pointer-events: auto;
+		mix-blend-mode: screen;
+		animation: levitate 6s ease-in-out infinite;
+	}
+	img { width: 100%; }
+	.code, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+	.code { font: 500 47px/1 Consolas, monospace; letter-spacing: .1em; fill: #49eaf5; }
+	.code text { opacity: .65; animation: transmit 4s ease-in-out infinite alternate; }
+	.code text + text { animation-delay: -2.4s; }
+	.code g + g text { animation-direction: alternate-reverse; }
+	canvas { mix-blend-mode: screen; }
+	.motion {
+		position: absolute;
+		bottom: 4%;
+		right: 6.5%;
+		width: 42px;
+		height: 42px;
+		border: 1px solid #5fd8e349;
+		background: #041419b3;
+		border-radius: 50%;
+		color: var(--muted);
+		transition: color .2s, border-color .2s;
+	}
+	.motion:not([hidden]) { display: grid; place-items: center; }
+	.motion:hover { color: var(--accent); border-color: currentColor; }
+	.emblem:not(.paused) .motion :global(svg:last-child),
+	.emblem.paused .motion :global(svg:first-child) { display: none; }
+	.emblem:not(.running) .scene * { animation-play-state: paused; }
+	@keyframes orbit { to { transform: rotate(360deg); } }
+	@keyframes levitate { 0%, 100% { transform: translateY(1%); } 50% { transform: translateY(-1.6%); } }
+	@keyframes transmit { from { opacity: .4; } to { opacity: .92; } }
+	@media (min-width: 761px) and (max-width: 1050px) {
+		.emblem { left: 48.5%; width: 56%; }
+	}
+	@media (max-width: 760px) {
+		.emblem { position: relative; inset: auto; transform: none; width: min(110%, 550px); }
+		.motion { right: 5%; bottom: 0; width: 40px; height: 40px; }
+	}
+</style>

@@ -36,7 +36,10 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2'
 	</div>
 </section>
 <style>
-	section { background: var(--wash); border-block: 1px solid var(--line); }
+	section {
+		background: radial-gradient(ellipse at 20% 120%, #07434c59, transparent 65%), var(--wash);
+		border-block: 1px solid var(--line);
+	}
 	.wrap { display: grid; grid-template-columns: 1fr 43%; align-items: center; gap: 4rem; }
 	.display { margin-bottom: 2.25rem; }
 	.direct { display: flex; gap: 1rem 1.65rem; flex-wrap: wrap; margin-top: 2rem; }
@@ -55,7 +58,9 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2'
 		border: 1px solid var(--control);
 		resize: vertical;
 		min-height: 9rem;
+		transition: box-shadow .25s, border-color .25s;
 	}
+	textarea:focus { border-color: var(--accent); box-shadow: 0 0 24px #29c5d720; }
 	textarea::placeholder { color: #7a9aa0; }
 	#notice { font-size: .87rem; color: var(--muted); margin-bottom: 1.35rem; }
 	@media(max-width: 800px) {

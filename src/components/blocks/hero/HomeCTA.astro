@@ -1,11 +1,11 @@
 ---
-import Pause from '@lucide/astro/icons/pause'
-import Play from '@lucide/astro/icons/play'
 import ArrowDown from '@lucide/astro/icons/arrow-down'
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import NeuralEmblem from './NeuralEmblem.astro'
 import { contact } from '../../../config/config'
 ---
 <section id="intro" aria-labelledby="title">
+	<div class="horizon" aria-hidden="true"></div>
 	<div class="wrap hero">
 		<div class="pitch">
 			<p class="eyebrow">Agencia de automatización con IA</p>
@@ -18,92 +18,76 @@ import { contact } from '../../../config/config'
 				<a class="action secondary" href="#features">Ver servicios <ArrowDown size={18} /></a>
 			</div>
 		</div>
-		<div class="neural" aria-hidden="true">
-			<picture>
-				<source media="(max-width: 760px)" srcset="/neural-sm.webp 810w, /neural.webp 1536w" sizes="(max-width: 550px) 98vw, 540px" />
-				<img src="/neural.webp" width="1536" height="1024" alt="" fetchpriority="high" />
-			</picture>
-			<canvas></canvas>
-		</div>
-		<button class="motion" hidden data-paused="false" aria-label="Pausar animación" aria-pressed="false" title="Pausar animación">
-			<Pause size={16} /><Play size={16} />
-		</button>
+		<NeuralEmblem />
 	</div>
 </section>
-<script>
-	import { animateBrain } from './particles'
-	animateBrain(
-		document.querySelector<HTMLCanvasElement>('.neural canvas')!,
-		document.querySelector<HTMLButtonElement>('#intro .motion')!
-	)
-</script>
 <style>
-	#intro { overflow: clip; border-bottom: 1px solid var(--line); }
+	#intro {
+		position: relative;
+		overflow: clip;
+		border-bottom: 1px solid var(--line);
+		background: radial-gradient(ellipse 50% 82% at 73% 54%, #07374270, transparent 80%), var(--page);
+	}
+	#intro::before, .horizon::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-image: linear-gradient(#49cdda13 1px, transparent 1px), linear-gradient(90deg, #49cdda13 1px, transparent 1px);
+		background-size: 64px 64px;
+		mask-image: radial-gradient(ellipse 45% 60% at 75% 38%, black, transparent);
+	}
+	.horizon {
+		position: absolute;
+		inset: 67% 0 0;
+		perspective: 290px;
+		mask-image: radial-gradient(ellipse 52% 62% at 72% 55%, black, transparent);
+	}
+	.horizon::after {
+		inset: -90% -50%;
+		transform: rotateX(65deg);
+		mask-image: none;
+		background-size: 74px 74px;
+	}
 	.hero {
 		display: flex;
 		position: relative;
 		align-items: center;
-		padding-block: clamp(3.9rem, 5vw, 6.3rem) clamp(4.1rem, 5.5vw, 6.8rem);
+		padding-block: clamp(4.8rem, 6.1vw, 7.2rem) clamp(5rem, 6.6vw, 7.5rem);
 	}
 	.pitch { width: 50%; position: relative; z-index: 1; }
 	h1 {
 		font-size: clamp(3.5rem, 6.85vw, 6.65rem);
-		line-height: .975;
+		line-height: .995;
 		margin-left: -.045em;
-		font-weight: 530;
-		letter-spacing: -.063em;
+		font-weight: 550;
+		letter-spacing: -.061em;
 	}
-	h1 em { font-size: 1.16em; line-height: .9; }
-	.lead { max-width: 25em; margin-block: 1.9rem 2rem; }
-	.neural {
-		position: absolute;
-		width: 62%;
-		left: 44.7%;
-		top: 50%;
-		transform: translateY(-50%);
-		mix-blend-mode: screen;
+	h1 em { font-size: 1em; line-height: 1.06; }
+	.lead { max-width: 25em; margin-block: 1.65rem 2.1rem; }
+	@media (prefers-reduced-motion: no-preference) {
+		.pitch > * { animation: enter .68s cubic-bezier(.16, 1, .3, 1) backwards; }
+		h1 { animation-delay: 55ms; }
+		.lead { animation-delay: 120ms; }
+		.actions { animation-delay: 175ms; }
 	}
-	.neural::before {
-		content: '';
-		position: absolute;
-		inset: -16% -5% -16% -10%;
-		background: radial-gradient(#29c5d730 .8px, transparent 1px) center / 17px 17px;
-		mask-image: radial-gradient(ellipse at 52% 50%, black 10%, transparent 71%);
-	}
-	img { width: 100%; mask-image: linear-gradient(to bottom, transparent, #000 4% 96%, transparent), linear-gradient(to right, transparent, #000 6% 96%, transparent); mask-composite: intersect; }
-	canvas { position: absolute; inset: -12.5%; width: 125%; height: 125%; }
-	.motion {
-		position: absolute;
-		right: 0;
-		bottom: 1.5rem;
-		width: 42px;
-		height: 42px;
-		border: 1px solid var(--line);
-		background: var(--page);
-		border-radius: 50%;
-		color: var(--muted);
-	}
-	.motion:not([hidden]) { display: grid; place-items: center; }
-	.motion:hover { color: var(--accent); border-color: currentColor; }
-	.motion[data-paused="false"] :global(svg:last-child),
-	.motion[data-paused="true"] :global(svg:first-child) { display: none; }
-	@media (max-width: 760px) {
-		.motion { bottom: .8rem; width: 36px; height: 36px; }
+	@keyframes enter {
+		from { opacity: .15; transform: translateY(16px); }
 	}
 	@media (min-width: 761px) and (max-width: 1050px) {
 		.actions { gap: .5rem; }
 		.action { font-size: .87rem; gap: .55rem; min-height: 48px; padding-inline: .96rem; }
 		.lead { font-size: 1.03rem; }
 		.pitch { width: 52%; }
-		.neural { left: 46%; }
 	}
 	@media (max-width: 760px) {
-		.hero { flex-direction: column; padding-block: 3.4rem 1.8rem; }
+		#intro { background: radial-gradient(ellipse 84% 44% at 50% 76%, #07374287, transparent 82%); }
+		#intro::before { mask-image: radial-gradient(ellipse 70% 42% at 50% 66%, black, transparent); }
+		.horizon { top: 80%; mask-image: radial-gradient(ellipse 75% 47% at 50% 54%, black, transparent); }
+		.hero { flex-direction: column; padding-block: 3.4rem .6rem; }
 		.pitch { width: 100%; text-align: center; }
 		h1 { font-size: clamp(3rem, 13.4vw, 5rem); line-height: 1; }
 		.eyebrow, .actions { justify-content: center; }
 		.lead { max-width: 26em; margin: 1.35rem auto 1.6rem; font-size: 1.03rem; }
-		.neural { position: relative; inset: auto; transform: none; width: min(109%, 540px); margin: 2.2rem 0 0; }
 	}
 	@media (max-width: 370px) {
 		.action { font-size: .8rem; padding-inline: .7rem; gap: .4rem; }

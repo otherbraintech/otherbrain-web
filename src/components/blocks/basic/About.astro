@@ -12,10 +12,25 @@ const steps = [
 			<h2 class="display" id="about-title">Somos <em>Other Brain.</em></h2>
 			<p class="lead">Somos una agencia de inteligencia artificial y automatización. Trabajamos junto a tu equipo para detectar tareas que consumen tiempo y diseñar soluciones que encajen en su día a día.</p>
 		</div>
-		<svg viewBox="0 0 860 530" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" stroke-dasharray=".1 6">
-			{Array.from({length: 74}, (_, i) => (
-				<path d={`M0 ${370-i*3} C200 ${610-i*6} 190 ${-190+i*12} 435 ${200+i*2} S700 ${-40+i*8} 860 ${100+i*2}`} opacity={.92 - i/105}/>
-			))}
+		<svg viewBox="0 0 860 530" aria-hidden="true" fill="none">
+			<defs>
+				<linearGradient id="wave">
+					<stop stop-color="#055663"/>
+					<stop offset=".33" stop-color="#41e8ec"/>
+					<stop offset=".58" stop-color="#0e879a"/>
+					<stop offset=".78" stop-color="#8bffff"/>
+					<stop offset="1" stop-color="#17c8de"/>
+				</linearGradient>
+			</defs>
+			{Array.from({length: 36}, (_, i) => {
+				const d = `M0 ${390-i*5} C230 ${710-i*13} 260 ${-240+i*21} 487 ${260+i*2} S730 ${20+i*10} 900 ${90+i*5}`
+				return (
+					<g>
+						<path d={d} stroke="url(#wave)" opacity={.78 - i/61}/>
+						{i % 7 === 0 && <path class="beam" d={d} pathLength="100" stroke-width="2" stroke-dasharray="8 110" style={`--start:${-i * 1.8}`} />}
+					</g>
+				)
+			})}
 		</svg>
 		<ol>
 			{steps.map(([title, text], index) => (
@@ -33,14 +48,22 @@ const steps = [
 	.about-copy { width: 52%; }
 	.lead { margin-top: 1.75rem; max-width: 29em; color: var(--muted); }
 	svg {
-		color: var(--accent);
 		position: absolute;
 		left: 49%;
 		top: 0;
 		width: min(59vw, 915px);
+		background: radial-gradient(ellipse closest-side, #00bbc314, transparent);
 		mask-image: linear-gradient(to right, transparent, black 30%);
 		pointer-events: none;
 	}
+	.beam { stroke: #baffff; filter: drop-shadow(0 0 5px var(--accent)); stroke-dashoffset: var(--start); }
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			svg { view-timeline-name: --about-wave; }
+			.beam { animation: flow linear both; animation-timeline: --about-wave; }
+		}
+	}
+	@keyframes flow { to { stroke-dashoffset: calc(var(--start) - 135); } }
 	ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.6vw; margin-top: clamp(4rem, 6vw, 7rem); }
 	li { border-top: 1px solid var(--control); padding-top: 1.5rem; }
 	span { font: 500 .9rem monospace; color: var(--accent); }
